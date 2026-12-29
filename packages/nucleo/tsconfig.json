@@ -3,7 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "types": [
-      "vitest/globals"
+      "vitest/globals",
+      "node"
     ],
     "lib": [
       "ES2022"
