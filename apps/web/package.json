@@ -18,7 +18,7 @@
     "nativo:android": "npm run nativo:sync && cap open android"
   },
   "dependencies": {
-    "@capacitor/core": "^8.6.3",
+    "@capacitor/core": "^7.6.9",
     "@edumind-hilo/nucleo": "*",
     "dexie": "^4.4.4",
     "dexie-react-hooks": "^4.4.0",
@@ -27,11 +27,11 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.3",
-    "zod": "^4.6.7"
+    "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.6.3",
-    "@capacitor/cli": "^8.6.3",
+    "@capacitor/android": "^7.6.9",
+    "@capacitor/cli": "^7.6.9",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.6",
     "@types/qrcode": "^1.5.6",
