@@ -4,18 +4,25 @@
 preguntas asépticas en una sesión; el docente lee, en su propio dispositivo, la
 trama de vínculos del grupo y cómo cambia a lo largo del curso.
 
-> **Los datos del alumnado no salen del dispositivo del docente.** No es una
-> promesa: es la arquitectura. Hilo es una aplicación web estática sin cuentas
-> ni base de datos remota, ni API: el servidor solo entrega los ficheros de la
-> app y la prueba `pruebas/sin-servidor.mjs` falla si la compilación contiene
-> alguna ruta de servidor. Ver [PRIVACIDAD.md](PRIVACIDAD.md).
+> **Los datos del alumnado se guardan en el dispositivo del docente y la app no
+> los envía a ningún servidor.** No es una promesa: es la arquitectura. Hilo es
+> una aplicación web estática sin cuentas ni base de datos remota, ni API: el
+> servidor solo entrega los ficheros de la app y la prueba
+> `pruebas/sin-servidor.mjs` falla si la compilación contiene alguna ruta de
+> servidor.
+>
+> Lo que sale del dispositivo lo saca el docente, y no todo va cifrado: el QR
+> de la sesión con tablets y el enlace de la prueba llevan la lista del grupo
+> (nombres y códigos) sin cifrar; la copia exportada con contraseña va cifrada.
+> El detalle está en [PRIVACIDAD.md](PRIVACIDAD.md).
 
 Hilo es el hilo invisible que une a un grupo.
 
 ## Qué hace
 
 - **Grupos** creados pegando una lista de nombres. Cada alumno recibe un código
-  de cinco caracteres, el único dato que sale del dispositivo (en QR o en papel).
+  de cinco caracteres, que lo identifica en las respuestas que vuelven al
+  docente (QR de vuelta, hoja de marcas, entrega de la prueba).
 - **Cuestionario aséptico** por situaciones (equipo, recreo, ayuda, espejo,
   viaje), en tres registros por edad y en castellano, gallego e inglés. Sin
   motivo, sin ranking, sin resultados para el alumnado. Nominaciones negativas
