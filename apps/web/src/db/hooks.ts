@@ -6,8 +6,9 @@ const vivos = <T extends { deleted_at: string | null }>(xs: T[]) => xs.filter(x 
 export function useGrupos() {
   return useLiveQuery(async () => vivos(await db.grupos.toArray()).sort((a, b) => b.updated_at.localeCompare(a.updated_at)), [])
 }
+/** `undefined` mientras carga; `null` si no existe (por ejemplo, porque se ha borrado). */
 export function useGrupo(id: string | undefined) {
-  return useLiveQuery(() => (id ? db.grupos.get(id) : undefined), [id])
+  return useLiveQuery(async () => (id ? (await db.grupos.get(id)) ?? null : undefined), [id])
 }
 export function useAlumnos(grupoId: string | undefined) {
   return useLiveQuery(async () => {

@@ -4,6 +4,7 @@
  * para pasar datos entre dispositivos del docente: no hay servidor.
  */
 import { esquemaCopia, type Copia } from '@edumind-hilo/nucleo'
+import { purgarGruposBorrados } from './consultas'
 import { ahora } from './ids'
 import { TABLAS, db } from './localDb'
 
@@ -57,6 +58,8 @@ export async function importarCopia(texto: string): Promise<Record<string, numbe
       if (nuevos.length) await db.table(tabla).bulkPut(nuevos)
       contadores[tabla] = nuevos.length
     }
+    // Una copia de la 1.7.1 o anterior puede traer grupos ya borrados con sus datos.
+    await purgarGruposBorrados()
   })
   return contadores
 }

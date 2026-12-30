@@ -1,5 +1,15 @@
 # Cambios
 
+## Sin publicar
+
+- **«Borrar este grupo» borra de verdad.** Hasta la 1.7.1 solo se marcaba el
+  grupo: nombres, respuestas y notas seguían en el navegador y salían en la
+  siguiente copia de seguridad. Ahora se eliminan el grupo, su alumnado, tomas,
+  respuestas, participaciones, eventos y notas.
+- Al abrir la app se limpian los restos de los grupos ya borrados con versiones
+  anteriores; también al importar una copia que los traiga.
+- Las copias exportadas antes de borrar no cambian: importarlas recupera el grupo.
+
 ## 1.7.1 — 2026-09-27
 
 - El pie muestra la versión (`v1.7.1`), leída del `package.json` al compilar.
