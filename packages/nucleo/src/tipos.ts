@@ -72,7 +72,7 @@ export interface Grupo extends Registro {
 export interface Alumno extends Registro {
   grupo_id: string
   nombre: string
-  /** Cinco caracteres sin ambigüedad. Es lo único que sale del dispositivo. */
+  /** Cinco caracteres sin ambigüedad. Identifica al alumno en las respuestas que vuelven (QR, hoja, entrega). */
   codigo: string
   neae: boolean
 }
