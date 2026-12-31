@@ -232,7 +232,7 @@ export const en: Record<string, string> = {
   "Elige al alumno y entrégale el dispositivo. Al terminar, verá una pantalla de gracias y podrás elegir al siguiente.": "Pick the student and hand over the device. When done, they will see a thank-you screen and you can pick the next one.",
   "Código fuente": "Source code",
   "Legal": "Legal",
-  "Software libre bajo AGPL-3.0-or-later o EUPL-1.2, a elección. EDUmind® es marca registrada; el código es libre, la marca no se cede con él. Los datos del alumnado no salen de este dispositivo.": "Free software under AGPL-3.0-or-later or EUPL-1.2, your choice. EDUmind® is a registered trademark; the code is free, the brand is not granted with it. Student data never leaves this device.",
+  "Software libre bajo AGPL-3.0-or-later o EUPL-1.2, a elección. EDUmind® es marca registrada; puedes compartir gratis la app con su nombre y su logo. Los datos del alumnado no salen de este dispositivo.": "Free software under AGPL-3.0-or-later or EUPL-1.2, your choice. EDUmind® is a registered trademark; you may share the app free of charge with its name and logo. Student data never leaves this device.",
   "Equipo": "Team",
   "Recreo": "Playtime",
   "Ayuda": "Help",
