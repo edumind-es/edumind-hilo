@@ -68,7 +68,7 @@ El detalle está en [Privacidad](PRIVACIDAD.md).
 
 Sí. Puedes usarlo, copiarlo, cambiarlo y compartirlo. Si publicas una versión tuya, comparte también su código con la misma libertad. La licencia es doble, AGPL-3.0 o posterior o EUPL-1.2, [a tu elección](LICENSE).
 
-El nombre EDUmind® es una [marca registrada](TRADEMARKS.md), pero eso no limita ninguna de esas libertades.
+El nombre y el logo EDUmind® son una marca registrada: [qué puedes hacer con ellos](TRADEMARKS.md).
 
 Hilo es un proyecto personal, no un producto oficial de ninguna administración.
 
