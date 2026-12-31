@@ -198,7 +198,7 @@ ampliar»; en corto:
 Este recurso se ha desarrollado con *vibe coding* con asistencia de IA (Claude
 Code y ChatGPT). Lo que ha comprobado el autor:
 
-- **Pruebas automáticas**: 77 (55 del núcleo y 22 de la web), que corren en local (`npm test`) y en el CI de GitHub Actions en cada cambio,
+- **Pruebas automáticas**: 85 (58 del núcleo y 27 de la web), que corren en local (`npm test`) y en el CI de GitHub Actions en cada cambio,
   junto con los tipos estrictos y la compilación.
 - **Dos guardias del repositorio**: ninguna cadena prohibida en la firma
   (`pruebas/cadenas-prohibidas.mjs`) y ningún origen externo en la app
