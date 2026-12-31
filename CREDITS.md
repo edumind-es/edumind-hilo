@@ -62,5 +62,5 @@ reproducido.
 
 ## Marca
 
-EDUmind® es marca registrada de Luis Vilela Acuña y no se cede con el código
+EDUmind® es marca registrada de Luis Vilela Acuña y se puede compartir gratis con la app sin modificar
 (ver [TRADEMARKS.md](TRADEMARKS.md)).
