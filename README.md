@@ -1,24 +1,83 @@
-# EDUmind Hilo
+# Hilo
 
-**Sociograma de aula local-first, sin servidor.** El alumnado responde a
-preguntas asépticas en una sesión; el docente lee, en su propio dispositivo, la
-trama de vínculos del grupo y cómo cambia a lo largo del curso.
+[![Hilo. ¿Quién queda fuera? Míralo antes de agrupar.](docs/capturas/portada.jpg)](https://hilos.edumind.es)
 
-> **Los datos del alumnado se guardan en el dispositivo del docente y la app no
-> los envía a ningún servidor.** No es una promesa: es la arquitectura. Hilo es
-> una aplicación web estática sin cuentas ni base de datos remota, ni API: el
-> servidor solo entrega los ficheros de la app y la prueba
-> `pruebas/sin-servidor.mjs` falla si la compilación contiene alguna ruta de
-> servidor.
->
-> Lo que sale del dispositivo lo saca el docente, y no todo va cifrado: el QR
-> de la sesión con tablets y el enlace de la prueba llevan la lista del grupo
-> (nombres y códigos) sin cifrar; la copia exportada con contraseña va cifrada.
-> El detalle está en [PRIVACIDAD.md](PRIVACIDAD.md).
+Un sociograma de aula: cada alumno dice con quién quiere trabajar o jugar, y tú ves el mapa del grupo.
+Se abre en el navegador, es gratis y no pide cuenta.
 
-Hilo es el hilo invisible que une a un grupo.
+**[Abrir Hilo](https://hilos.edumind.es)** · [Tus datos](#dónde-están-los-datos) · [Escribir a Luis](mailto:contacto@edumind.es)
 
-## Qué hace
+## Preguntar y ver el mapa
+
+![Una alumna elige a sus compañeros en cuatro preguntas y después aparece el mapa del grupo](docs/capturas/responder-y-ver.gif)
+
+Cada alumno responde en un par de toques. Cuando acaban, ves quién elige a quién y a quién no ha elegido nadie.
+En la imagen va acelerado.
+
+## Así es por dentro
+
+| | |
+|---|---|
+| [![Pregunta con quince nombres y dos elegidos](docs/capturas/pregunta.png)](docs/capturas/pregunta.png)<br>**Lo que ve el alumnado**<br>Una pregunta y una lista. Nunca los resultados. | [![Mapa de elecciones con tres subgrupos](docs/capturas/grafo.png)](docs/capturas/grafo.png)<br>**El mapa**<br>Línea gruesa: se eligen los dos. Borde rojo: nadie le ha elegido. |
+| [![Cifras del grupo y lista de atención con dos nombres](docs/capturas/cifras.png)](docs/capturas/cifras.png)<br>**A quién mirar primero**<br>Los nombres que no ha elegido nadie. | [![Comparación de dos tomas del mismo grupo](docs/capturas/comparar.png)](docs/capturas/comparar.png)<br>**Antes y después**<br>Repites las preguntas y ves qué ha cambiado. |
+| [![Ficha de un alumno, de cero a dos elecciones](docs/capturas/ficha.png)](docs/capturas/ficha.png)<br>**Cada alumno en el tiempo**<br>Con tus notas y lo que ha pasado en el grupo. | [![Hoja impresa con una cuadrícula de nombres](docs/capturas/hoja.png)](docs/capturas/hoja.png)<br>**También en papel**<br>Imprimes la hoja, la marcan y la lees con la cámara. |
+
+Los nombres y los datos de las capturas son inventados.
+
+## Qué más hace
+
+- **Recoge las respuestas de seis formas**: pasando tu dispositivo, con tablets, en papel, tecleándolas, por el aula virtual o desde una hoja de cálculo.
+- **Pregunta en castellano, gallego o inglés**, con palabras distintas según la edad.
+- **No deja preguntar «con quién no quieres estar» en Primaria.** En Secundaria hay que activarlo a propósito.
+- **Prepara un informe del grupo** para tutoría u orientación.
+- **Funciona sin conexión** después de abrirlo una vez.
+
+## Antes de usarlo en clase
+
+El mapa enseña cómo está el grupo ese día. No dice por qué, ni es un diagnóstico, ni detecta el acoso. Contrástalo con lo que ves en clase y, si te preocupa algo, con orientación.
+
+- Habla antes con tu centro e informa a las familias: son datos delicados de menores.
+- No enseñes los resultados al alumnado ni proyectes el mapa.
+- Usa solo nombres de pila.
+
+Todavía falta por comprobar la lectura de hojas en papel con fotos hechas en un aula y la entrega por un aula virtual real. El gallego no lo ha revisado un hablante nativo.
+
+## Dónde están los datos
+
+Se guardan en tu navegador, en tu dispositivo. La aplicación no los envía a ningún servidor.
+
+Hay dos riesgos que debes conocer:
+
+- **Si borras los datos del navegador o pierdes el dispositivo, los pierdes.** Haz copias desde Ajustes y ponles contraseña: así van cifradas.
+- **Lo que sacas tú puede llevar nombres a la vista.** El código que proyectas para las tablets y el enlace para el aula virtual llevan la lista del grupo, con los códigos de cada uno, sin cifrar. También se leen los nombres en el informe, en las hojas impresas y en una copia sin contraseña. Compártelos solo con quien deba verlos.
+
+El detalle está en [Privacidad](PRIVACIDAD.md).
+
+## ¿Qué necesitas?
+
+| Tu caso | Ve aquí |
+|---|---|
+| Quiero verlo antes de usarlo | [Abre Hilo](https://hilos.edumind.es) y crea un grupo con nombres inventados |
+| Solo tengo un dispositivo | «Responder en este dispositivo»: se lo van pasando |
+| No tengo tablets | Imprime la hoja de grupo, o anota y usa «Transcribir» |
+| Ya tengo la lista en MiClase | Hilo importa los grupos desde su copia |
+| Tengo que explicarlo en el centro | [Privacidad](PRIVACIDAD.md), con lo que guarda y lo que sale |
+| Algo falla o no se entiende | [Cuéntalo aquí](https://github.com/edumind-es/edumind-hilo/issues), sin datos de alumnado |
+
+## ¿Puedo usarlo y cambiarlo?
+
+Sí. Puedes usarlo, copiarlo, cambiarlo y compartirlo. Si publicas una versión tuya, comparte también su código con la misma libertad. La licencia es doble, AGPL-3.0 o posterior o EUPL-1.2, [a tu elección](LICENSE).
+
+EDUmind® es marca registrada. Puedes usar la app y compartirla gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, [pide permiso](TRADEMARKS.md).
+
+Hilo es un proyecto personal, no un producto oficial de ninguna administración.
+
+**EDUmind® · Luis Vilela Acuña**
+
+<details>
+<summary><b>Para quien programa</b></summary>
+
+### Qué hace
 
 - **Grupos** creados pegando una lista de nombres. Cada alumno recibe un código
   de cinco caracteres, que lo identifica en las respuestas que vuelven al
@@ -49,14 +108,14 @@ Hilo es el hilo invisible que une a un grupo.
   dispositivo con fusión por fecha de modificación. Importa grupos desde
   MiClase y listas desde CSV.
 - **Cuestionario en castellano, gallego e inglés**, en tres registros por edad.
-- **Funciona sin conexión**: PWA instalable. No carga nada de ningún origen
+- **Funciona sin conexión**: aplicación web instalable (PWA). No carga nada de ningún origen
   externo; el CI lo comprueba.
 
 Lo que queda (compilar la app nativa, validar la hoja de marcas en aula) está en [ROADMAP.md](ROADMAP.md). El diseño completo, con la
 justificación pedagógica y la arquitectura, está en
 [docs/lamina-diseno.html](docs/lamina-diseno.html).
 
-## Arquitectura en tres líneas
+### Arquitectura en tres líneas
 
 ```
 packages/nucleo/   Modelo, esquemas Zod, cuestionario es/gl, códigos, motor
@@ -70,7 +129,7 @@ opcional (`apps/api`); se retiró en la 1.7 porque el QR de vuelta por cámara y
 la copia de seguridad cifrada cubren lo mismo sin ningún servidor. Ver
 [ARQUITECTURA.md](ARQUITECTURA.md).
 
-## Arrancar en local
+### Arrancar en local
 
 Requiere **Node 22** o superior.
 
@@ -88,7 +147,7 @@ npm run typecheck
 npm run build     # apps/web/dist
 ```
 
-## Cómo modificarlo
+### Cómo modificarlo
 
 Todo el código está en español y cada módulo explica en su cabecera qué hace
 y por qué. El detalle está en [ARQUITECTURA.md](ARQUITECTURA.md) §«Cómo
@@ -121,7 +180,7 @@ ampliar»; en corto:
   `pruebas/sin-servidor.mjs` corta cualquier ruta `/api/` en la compilación, a
   propósito: la garantía de privacidad de Hilo es que no hay servidor.
 
-## Documentación
+### Documentación
 
 | Documento | Para qué |
 |---|---|
@@ -134,13 +193,12 @@ ampliar»; en corto:
 | [docs/lamina-diseno.html](docs/lamina-diseno.html) | Lámina de aplicación FIG. 13: el diseño completo |
 | [docs/EVALUACION.md](docs/EVALUACION.md) | Qué se comprobó al cerrar cada fase y qué queda sin comprobar |
 
-## Hecho con IA
+### Hecho con IA
 
 Este recurso se ha desarrollado con *vibe coding* con asistencia de IA (Claude
 Code y ChatGPT). Lo que ha comprobado el autor:
 
-- **Pruebas automáticas**: 85 (55 del núcleo, 24 de la web, 6 de la API), que
-  corren en local (`npm test`) y en el CI de GitHub Actions en cada cambio,
+- **Pruebas automáticas**: 77 (55 del núcleo y 22 de la web), que corren en local (`npm test`) y en el CI de GitHub Actions en cada cambio,
   junto con los tipos estrictos y la compilación.
 - **Dos guardias del repositorio**: ninguna cadena prohibida en la firma
   (`pruebas/cadenas-prohibidas.mjs`) y ningún origen externo en la app
@@ -160,7 +218,7 @@ Code y ChatGPT). Lo que ha comprobado el autor:
 
 Política de uso de IA de EDUmind: https://edumind.es/es/legal/ia
 
-## Colaborar
+### Colaborar
 
 Se agradece especialmente la ayuda del profesorado y de orientación en:
 
@@ -170,12 +228,8 @@ Se agradece especialmente la ayuda del profesorado y de orientación en:
 - **Traducción** (catalán, euskera, valenciano, inglés).
 - Código: ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licencia
+### Licencia
 
-Licencia doble **AGPL-3.0-or-later** *o* **EUPL-1.2**, a elección de quien la
-reutilice. Ver [LICENSE](LICENSE) y [NOTICE](NOTICE). El material ajeno
-(tipografías OFL y bibliotecas) está acreditado en [CREDITS.md](CREDITS.md).
+Licencia doble **AGPL-3.0-or-later** *o* **EUPL-1.2**. Ver [LICENSE](LICENSE) y [NOTICE](NOTICE). El material ajeno (tipografías OFL y bibliotecas) está acreditado en [CREDITS.md](CREDITS.md).
 
-EDUmind® es marca registrada. Puedes usar la app y compartirla gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, pide permiso: ver [TRADEMARKS.md](TRADEMARKS.md).
-
-Por **Luis Vilela Acuña** — maestro de Educación Física (Pontevedra).
+</details>
