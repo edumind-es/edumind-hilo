@@ -232,7 +232,7 @@ export const gl: Record<string, string> = {
   "Elige al alumno y entrégale el dispositivo. Al terminar, verá una pantalla de gracias y podrás elegir al siguiente.": "Elixe o alumno e entrégalle o dispositivo. Ao rematar, verá unha pantalla de grazas e poderás elixir o seguinte.",
   "Código fuente": "Código fonte",
   "Legal": "Legal",
-  "Software libre bajo AGPL-3.0-or-later o EUPL-1.2, a elección. EDUmind® es marca registrada; el código es libre, la marca no se cede con él. Los datos del alumnado no salen de este dispositivo.": "Software libre baixo AGPL-3.0-or-later ou EUPL-1.2, a elección. EDUmind® é marca rexistrada; o código é libre, a marca non se cede con el. Os datos do alumnado non saen deste dispositivo.",
+  "Software libre bajo AGPL-3.0-or-later o EUPL-1.2, a elección. EDUmind® es marca registrada; puedes compartir gratis la app con su nombre y su logo. Los datos del alumnado no salen de este dispositivo.": "Software libre baixo AGPL-3.0-or-later ou EUPL-1.2, a elección. EDUmind® é marca rexistrada; podes compartir de balde a app co seu nome e o seu logo. Os datos do alumnado non saen deste dispositivo.",
   "Equipo": "Equipo",
   "Recreo": "Recreo",
   "Ayuda": "Axuda",
