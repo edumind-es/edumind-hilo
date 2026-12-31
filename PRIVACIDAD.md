@@ -8,11 +8,16 @@ No es asesoramiento jurídico: es la descripción técnica de cómo funciona el
 programa. Todo lo que se afirma aquí es comprobable en el código fuente y buena
 parte está cubierto por pruebas automáticas.
 
-Última revisión: 26 de septiembre de 2026 · versión 1.6.1.
+Última revisión: 30 de diciembre de 2026 · versión 1.7.1.
 
 ## 1. El principio de diseño
 
-**Los datos del alumnado no salen del dispositivo del docente.**
+**Los datos del alumnado se guardan en el dispositivo del docente y la
+aplicación no los envía a ningún servidor.**
+
+Lo que sale del dispositivo lo saca el docente (un QR proyectado, un enlace,
+papel, un informe, una copia de seguridad) y no todo va cifrado: el apartado
+2.4 dice qué lleva cada cosa y cómo va.
 
 Hilo es una aplicación web estática: un conjunto de ficheros que el navegador
 descarga una vez y ejecuta en local. Ningún servidor recibe datos: no hay base
@@ -29,12 +34,12 @@ eso la aplicación insiste con las copias.
 
 ## 2. Qué datos se tratan
 
-### 2.1 Datos del alumnado — solo en el dispositivo
+### 2.1 Datos del alumnado — guardados en el dispositivo
 
 | Dato | Para qué |
 |---|---|
 | Nombre | Identificar a quién se pregunta y a quién se elige |
-| Código de cinco caracteres | Sustituye al nombre en todo lo que sale del dispositivo (QR, papel, ficheros de entrega) |
+| Código de cinco caracteres | Identifica al alumno, en lugar del nombre, en las respuestas que vuelven al docente (QR de vuelta, QR de la hoja de marcas, fichero de entrega). En la lista que va hacia el alumnado el código acompaña al nombre (2.4) |
 | Indicador de NEAE (opcional) | Contextualizar la lectura del docente |
 | Elecciones sociométricas por situación | La finalidad del instrumento |
 | Constancia de participación | Distinguir «no respondió» de «respondió sin elegir» |
@@ -51,10 +56,12 @@ Ninguno. No hay cuentas ni identificadores.
 
 **Ninguno.** La aplicación no tiene API: el servidor que la aloja
 (hilos.edumind.es o cualquier otro) solo sirve ficheros estáticos y registra,
-como cualquier servidor web, la petición de descarga de la aplicación. Las
-respuestas del alumnado nunca viajan por red en ninguna modalidad; entre
-tablet y docente van por luz (QR) y entre dispositivos del docente, en una
-copia de seguridad cifrada que él mismo lleva.
+como cualquier servidor web, la petición de descarga de la aplicación. La
+aplicación no envía las respuestas del alumnado por red en ninguna modalidad:
+entre tablet y docente van por luz (QR); en la prueba por aula virtual, el
+alumno sube un fichero cifrado al canal del centro (2.4); y entre dispositivos
+del docente van en una copia de seguridad que él mismo lleva, cifrada si le
+pone contraseña (6).
 
 `pruebas/sin-servidor.mjs` falla si la app compilada contiene alguna ruta
 `/api/`, y `pruebas/sin-origenes-externos.mjs` si carga algo de otro origen.
@@ -70,7 +77,15 @@ copia de seguridad cifrada que él mismo lleva.
 
 La lista de la prueba viaja en claro dentro del enlace porque el alumnado tiene
 que leerla; por eso se distribuye por un canal ya restringido al grupo, con
-nombres de pila, y nunca en abierto. Los códigos de acceso se entregan aparte.
+nombres de pila, y nunca en abierto. Cada alumno recibe su código aparte
+(cartas o etiquetas), pero el enlace lleva los códigos de todo el grupo junto a
+los nombres: va comprimido, no cifrado, y quien lo tenga puede leerlos. El
+fichero HTML que se descarga para colgarlo en la tarea y el QR de las cartas
+contienen ese mismo enlace completo. Lo mismo vale para el QR de la sesión con
+tablets: lleva la lista sin cifrar.
+
+El informe descargado (HTML) y la copia de seguridad sin contraseña llevan los
+nombres legibles. La copia con contraseña va cifrada (6).
 
 El fragmento de una URL (lo que va detrás de `#`) no se envía nunca al
 servidor. La página de la tablet lo borra de la barra de direcciones y del
