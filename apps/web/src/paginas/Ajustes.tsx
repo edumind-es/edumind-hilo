@@ -90,7 +90,8 @@ export function Ajustes() {
       <section className="sec">
         <div className="sec-head"><span className="sec-num">03</span><h2>{tr("Privacidad")}</h2></div>
         <ul className="rules">
-          <li><span className="dash">—</span><span className="crece">{tr("Ningún dato sale de este dispositivo: la app solo pide al servidor web descargarse a sí misma. No hay ninguna otra petición de red, ni cifrada.")}</span></li>
+          <li><span className="dash">—</span><span className="crece">{tr("La app no envía ningún dato por red: solo pide al servidor web descargarse a sí misma. No hay ninguna otra petición de red, ni cifrada.")}</span></li>
+          <li><span className="dash">—</span><span className="crece">{tr("Lo que sale del dispositivo lo sacas tú, y no todo va cifrado: el QR de la sesión con tablets y el enlace de la prueba llevan la lista del grupo (nombres y códigos) sin cifrar, y las hojas impresas, el informe y la copia sin contraseña llevan los nombres legibles. La copia con contraseña va cifrada.")}</span></li>
           <li><span className="dash">—</span><span className="crece">{tr("El alumnado nunca ve resultados, ni su propio nombre en la lista, ni la palabra «sociograma».")}</span></li>
           <li><span className="dash">—</span><span className="crece">{tr("Las nominaciones negativas están bloqueadas fuera de Secundaria.")}</span></li>
           <li><span className="dash">—</span><span className="crece">Detalle completo en <a href="https://github.com/edumind-es/edumind-hilo/blob/main/PRIVACIDAD.md">PRIVACIDAD.md</a>.</span></li>

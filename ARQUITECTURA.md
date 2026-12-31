@@ -3,7 +3,9 @@
 ## Principios
 
 1. **Sin servidor.** Hilo es una PWA estática y no tiene API. Lo que viaja
-   entre dispositivos va por luz (QR) o en una copia de seguridad cifrada.
+   entre dispositivos va por luz (QR), en el enlace de la prueba o en una copia
+   de seguridad (cifrada si lleva contraseña). La lista del grupo va sin cifrar
+   en el QR de ida y en el enlace: ver PRIVACIDAD.md, 2.4.
    La compilación se comprueba: ninguna ruta `/api/`, ningún origen externo.
 2. **El núcleo no conoce el navegador.** `packages/nucleo` es TypeScript puro:
    tipos, esquemas Zod, cuestionario, códigos, motor sociométrico y codificación
