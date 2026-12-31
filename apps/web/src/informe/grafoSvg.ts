@@ -10,6 +10,23 @@ export function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
+/**
+ * Ancho aproximado de un texto en Archivo (o Helvetica/Arial si no carga),
+ * sin medir en pantalla: el SVG se genera como cadena, también para el
+ * informe descargable. Redondea hacia arriba para pecar de ancho.
+ */
+export function anchoTexto(s: string, cuerpo: number): number {
+  let em = 0
+  for (const c of s) {
+    if ('iíìïjlI.,:;·\'!|'.includes(c)) em += 0.3
+    else if (' ftr-()'.includes(c)) em += 0.38
+    else if ('mwMW@'.includes(c)) em += 0.9
+    else if (c !== c.toLowerCase() || (c >= '0' && c <= '9')) em += 0.72
+    else em += 0.6
+  }
+  return Math.ceil(em * cuerpo)
+}
+
 export interface DatosGrafo {
   analisis: Analisis
   nombres: Map<string, string>
@@ -38,11 +55,12 @@ export function dibujarGrafoSvg(d: DatosGrafo): string {
       }
     }
   }
-  const nodos = a.alumnos.map(id => ({ id, peso: a.porAlumno[id]?.recibidasTotal ?? 0 }))
-  const pos = new Map(disponerGrafo(nodos, aristas, { ancho, alto, semilla: d.semilla ?? 7, margen: 46 }).map(p => [p.id, p]))
+  const radio = (id: string) => 9 + Math.min(14, (a.porAlumno[id]?.recibidasTotal ?? 0) * 2.2)
+  // la colocación recibe lo que ocupa cada nodo (círculo y nombre) para que no se pisen
+  const nodos = a.alumnos.map(id => ({ id, peso: a.porAlumno[id]?.recibidasTotal ?? 0, radio: radio(id), anchoEtiqueta: anchoTexto(d.nombres.get(id) ?? id, 11) }))
+  const pos = new Map(disponerGrafo(nodos, aristas, { ancho, alto, semilla: d.semilla ?? 7, margen: 46, altoEtiqueta: 16 }).map(p => [p.id, p]))
   const subgrupoDe = new Map<string, number>()
   a.subgrupos.forEach((sg, k) => sg.forEach(id => subgrupoDe.set(id, k)))
-  const radio = (id: string) => 9 + Math.min(14, (a.porAlumno[id]?.recibidasTotal ?? 0) * 2.2)
 
   const lineas = aristas.map(ar => {
     const p = pos.get(ar.de)!
