@@ -104,6 +104,11 @@ comprueba en cada cambio. No hay analítica de ningún tipo, ni propia ni ajena.
 | Tablet o dispositivo del alumnado (sesión con tablets, prueba) | Nada en disco. La lista y la respuesta viven en la memoria de la pestaña. | Se pierden al cerrar la pestaña. |
 | Servidor web que sirve la app | El registro de acceso habitual de un servidor web (fecha, ruta pedida, agente de usuario) de la descarga de la app. Nunca contenido: las respuestas del alumnado no viajan en claro por red en ninguna modalidad. | Según la política de registros del servidor que la aloje. |
 
+Borrar un grupo elimina de la base el grupo y todo lo que cuelga de él. Hasta la
+1.7.1 esos datos solo se ocultaban; las versiones posteriores los eliminan la
+primera vez que se abren. Lo que Hilo no puede borrar son las copias de seguridad
+ya exportadas: siguen conteniendo el grupo, y al importarlas vuelve.
+
 ## 3. Qué ve el alumnado
 
 - La pregunta y la lista de sus compañeros, barajada en cada pregunta.

@@ -75,8 +75,37 @@ export async function borrarAlumno(id: string) {
   await db.alumnos.update(id, { deleted_at: ahora(), updated_at: ahora() })
 }
 
+/**
+ * Borrado real: el grupo y todo lo que cuelga de él salen de la base. Son
+ * datos de menores: «borrar» no puede significar «esconder». No queda marca,
+ * así que importar una copia antigua que lo contenga lo recupera.
+ */
 export async function borrarGrupo(id: string) {
-  await db.grupos.update(id, { deleted_at: ahora(), updated_at: ahora() })
+  await borrarGrupos([id])
+}
+
+/**
+ * Hasta la 1.7.1 borrar un grupo solo lo marcaba y sus datos seguían aquí y en
+ * las copias. Limpia esos restos; se llama al abrir la app y al importar.
+ */
+export async function purgarGruposBorrados(): Promise<number> {
+  const ids = (await db.grupos.toArray()).filter(g => g.deleted_at).map(g => g.id)
+  if (ids.length) await borrarGrupos(ids)
+  return ids.length
+}
+
+async function borrarGrupos(ids: string[]) {
+  await db.transaction('rw', [db.grupos, db.alumnos, db.tomas, db.respuestas, db.participaciones, db.eventos, db.notas], async () => {
+    const alumnos = await db.alumnos.where('grupo_id').anyOf(ids).primaryKeys()
+    const tomas = await db.tomas.where('grupo_id').anyOf(ids).primaryKeys()
+    await db.notas.where('alumno_id').anyOf(alumnos).delete()
+    await db.respuestas.where('toma_id').anyOf(tomas).delete()
+    await db.participaciones.where('toma_id').anyOf(tomas).delete()
+    await db.eventos.where('grupo_id').anyOf(ids).delete()
+    await db.tomas.bulkDelete(tomas)
+    await db.alumnos.bulkDelete(alumnos)
+    await db.grupos.bulkDelete(ids)
+  })
 }
 
 export interface DatosToma {
