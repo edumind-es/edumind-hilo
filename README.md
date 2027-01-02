@@ -64,15 +64,19 @@ El detalle está en [Privacidad](PRIVACIDAD.md).
 | Tengo que explicarlo en el centro | [Privacidad](PRIVACIDAD.md), con lo que guarda y lo que sale |
 | Algo falla o no se entiende | [Cuéntalo aquí](https://github.com/edumind-es/edumind-hilo/issues), sin datos de alumnado |
 
-## ¿Puedo usarlo y cambiarlo?
+## ¿Puedo usarla en mi clase?
 
-Sí. Puedes usarlo, copiarlo, cambiarlo y compartirlo. Si publicas una versión tuya, comparte también su código con la misma libertad. La licencia es doble, AGPL-3.0 o posterior o EUPL-1.2, [a tu elección](LICENSE).
+Sí. Es gratis y no tienes que pedir permiso. Úsala con tu alumnado y compártela con tu claustro y con quien quieras.
 
-EDUmind® es marca registrada. Puedes usar la app y compartirla gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, [pide permiso](TRADEMARKS.md).
+**¿Puedo adaptarla?** También. Si publicas tu versión, mantén la misma licencia libre y cita el original.
+
+**¿Y el logo de EDUmind?** Déjalo tal cual. Puedes usar la app y compartirla gratis con su nombre y su logo, sin pedir permiso ni deber nada. Si la modificas y publicas tu versión, ponle [otro nombre y otro logo](TRADEMARKS.md), para que se sepa que es tuya. Si quieres vender algo con la marca EDUmind, escríbeme antes.
 
 Hilo es un proyecto personal, no un producto oficial de ninguna administración.
 
 **EDUmind® · Luis Vilela Acuña**
+
+<sub>[Software libre](LICENSE): AGPL-3.0 o posterior, o EUPL-1.2, a tu elección. EDUmind® es marca registrada; puedes compartir gratis la app original con su nombre y su logo.</sub>
 
 <details>
 <summary><b>Para quien programa</b></summary>
@@ -198,7 +202,7 @@ ampliar»; en corto:
 Este recurso se ha desarrollado con *vibe coding* con asistencia de IA (Claude
 Code y ChatGPT). Lo que ha comprobado el autor:
 
-- **Pruebas automáticas**: 77 (55 del núcleo y 22 de la web), que corren en local (`npm test`) y en el CI de GitHub Actions en cada cambio,
+- **Pruebas automáticas**: 85 (58 del núcleo y 27 de la web), que corren en local (`npm test`) y en el CI de GitHub Actions en cada cambio,
   junto con los tipos estrictos y la compilación.
 - **Dos guardias del repositorio**: ninguna cadena prohibida en la firma
   (`pruebas/cadenas-prohibidas.mjs`) y ningún origen externo en la app
